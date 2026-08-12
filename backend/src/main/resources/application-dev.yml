@@ -1,0 +1,32 @@
+# Development profile: local defaults so `mvn spring-boot:run` works with the
+# docker-compose PostgreSQL/Redis containers and the mock gateway on :8081.
+# All of these are DEV-ONLY values; real secrets are injected via environment
+# variables in any other environment (see .env.example).
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/payflow
+    username: payflow
+    password: payflow
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+payflow:
+  frontend-base-url: http://localhost:5173
+  backend-base-url: http://localhost:8080
+  jwt:
+    secret: dev-only-jwt-secret-key-change-me-0123456789abcdef0123456789abcdef
+    expiry-minutes: 1440
+  webhook:
+    secret: dev-only-webhook-secret-0123456789abcdef
+  gateway:
+    base-url: http://localhost:8081
+  seed:
+    enabled: true
+    demo-merchant-password: Password@123
+    demo-admin-password: Admin@123
+
+logging:
+  level:
+    com.payflow: DEBUG

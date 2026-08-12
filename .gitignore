@@ -1,0 +1,25 @@
+# --- Java / Maven ---
+backend/target/
+mock-payment-gateway/target/
+*.class
+*.jar
+!**/src/**/*.jar
+
+# --- Node / Vite ---
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# --- IDE / OS ---
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Env / secrets ---
+.env
+.env.local
+backend/.env
+frontend/.env

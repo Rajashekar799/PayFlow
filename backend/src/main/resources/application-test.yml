@@ -1,0 +1,31 @@
+# Test profile: used with Testcontainers. Redis caching is disabled so
+# integration tests run without a Redis server; database is provided by
+# Testcontainers via @DynamicPropertySource.
+spring:
+  cache:
+    type: none
+  flyway:
+    enabled: true
+    clean-disabled: false
+
+payflow:
+  frontend-base-url: http://localhost:5173
+  backend-base-url: http://localhost:8080
+  jwt:
+    secret: test-only-jwt-secret-key-0123456789abcdef0123456789abcdef
+    expiry-minutes: 60
+  webhook:
+    secret: test-only-webhook-secret-0123456789abcdef
+  gateway:
+    base-url: http://localhost:8081
+    connect-timeout-ms: 1000
+    read-timeout-ms: 2000
+  seed:
+    enabled: false
+    demo-merchant-password: Password@123
+    demo-admin-password: Admin@123
+
+logging:
+  level:
+    com.payflow: INFO
+    org.flywaydb: WARN

@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: payflow-mock-gateway
+
+server:
+  port: 8081
+
+payflow:
+  webhook-secret: ${PAYFLOW_WEBHOOK_SECRET:dev-only-webhook-secret-0123456789abcdef}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  level:
+    com.payflow.gateway: INFO
